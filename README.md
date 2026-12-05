@@ -24,7 +24,12 @@ Then press `a` for Android, `i` for iOS, `w` for web, or scan the QR code with t
 
 ```
 app/            # Screens (Expo Router: every file is a route)
+  _layout.jsx   # Root Stack navigator with themed header
   index.jsx     # Home screen
+  about.jsx     # About screen
+  contact.jsx   # Contact screen
+components/     # Reusable themed UI components
+constants/      # Theme colors (light and dark)
 assets/img/     # Images and logos
 ```
 
@@ -33,11 +38,13 @@ assets/img/     # Images and logos
 | Date | What I learned / built |
 |------|------------------------|
 | 2026-11-15 | Set up an Expo project, configured Expo Router, built the home screen with a logo and styling using `StyleSheet` |
+| 2026-12-05 | Light and dark themes with `useColorScheme` and a shared color palette, reusable themed UI components (`ThemedView`, `ThemedText`, `ThemedCard`, `ThemedLogo`), Stack navigation with About and Contact screens |
 
 ## Roadmap
 
-- [ ] Multiple screens and navigation (stack and tabs)
-- [ ] Reusable components and theming (light/dark mode)
+- [x] Multiple screens with stack navigation
+- [ ] Tab navigation
+- [x] Reusable components and theming (light/dark mode)
 - [ ] Forms and user input
 - [ ] Backend / database integration
 - [ ] Authentication

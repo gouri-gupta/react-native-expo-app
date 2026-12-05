@@ -1,18 +1,35 @@
-import { StyleSheet, Text, View,Image } from 'react-native'
+import { StyleSheet, Text} from 'react-native'
 import React from 'react'
 import Logo from '../assets/img/logo_light.png'
+import { Link } from 'expo-router'
+
+//themed components
+import ThemedView from '../components/ThemedView'
+import ThemedLogo from '../components/ThemedLogo'
+import Spacer from '../components/Spacer'
+import ThemedText from '../components/ThemedText'
 
 const Home = () => {
+    
     return (
-        <View style={styles.container}>
-            <Image source={Logo} style={styles.image}/>
-            <Text style={styles.title}>The Number 1</Text>
-            <Text style={{ marginTop: 10, marginBottom: 30, color: "red" }}>
-                Reading List App
-            </Text>
+        <ThemedView style={styles.container}>
+            <ThemedLogo  style={styles.image}/>
 
+            <Spacer height={20}/>
+            <ThemedText style={styles.title} title={true}>The Number 1</ThemedText>
             
-        </View>
+            <Spacer height={10}/>
+            <ThemedText> Reading List App</ThemedText>
+            <Spacer/>
+
+            <Link href="/about" style={styles.link}>
+                <ThemedText>About Page</ThemedText>
+            </Link>
+            
+            <Link href="/contact" style={styles.link}>
+                <ThemedText>Contact Page</ThemedText>
+            </Link>
+        </ThemedView>
     )
 }
 
@@ -28,7 +45,8 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         fontSize: 18
     },
-    image:{
-        marginVertical:20
+    link:{
+        marginVertical:10,
+        borderBottomWidth:1
     }
 })

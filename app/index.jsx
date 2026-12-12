@@ -22,12 +22,16 @@ const Home = () => {
             <ThemedText> Reading List App</ThemedText>
             <Spacer/>
 
-            <Link href="/about" style={styles.link}>
-                <ThemedText>About Page</ThemedText>
+            <Link href="/login" style={styles.link}>
+                <ThemedText>Login Page</ThemedText>
             </Link>
             
-            <Link href="/contact" style={styles.link}>
-                <ThemedText>Contact Page</ThemedText>
+            <Link href="/register" style={styles.link}>
+                <ThemedText>Register Page</ThemedText>
+            </Link>
+
+            <Link href="/profile" style={styles.link}>
+                <ThemedText>Profile Page</ThemedText>
             </Link>
         </ThemedView>
     )

@@ -40,13 +40,14 @@ assets/img/     # Images and logos
 | 2026-11-15 | Set up an Expo project, configured Expo Router, built the home screen with a logo and styling using `StyleSheet` |
 | 2026-12-05 | Light and dark themes with `useColorScheme` and a shared color palette, reusable themed UI components (`ThemedView`, `ThemedText`, `ThemedCard`, `ThemedLogo`), Stack navigation with About and Contact screens |
 | 2026-12-13 | Route groups `(auth)` and `(dashboard)` with nested layouts, Login and Register screens, bottom Tab navigation with Ionicons (Profile, Books, Create), `ThemedButton`, and safe-area handling with `useSafeAreaInsets` |
+| 2026-12-14 | Controlled form inputs with `ThemedTextInput` and `useState`, dismissing the keyboard on tap, React Context (`UserContext` + `useUser` hook) for auth state, connected the app to an Appwrite backend, set up ESLint |
 
 ## Roadmap
 
 - [x] Multiple screens with stack navigation
 - [x] Tab navigation and route groups
 - [x] Reusable components and theming (light/dark mode)
-- [ ] Forms and user input
-- [ ] Backend / database integration
+- [x] Forms and user input
+- [ ] Backend / database integration (Appwrite set up)
 - [ ] Authentication
 - [ ] Build and deploy with EAS

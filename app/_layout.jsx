@@ -4,6 +4,7 @@ import { Slot, Stack } from 'expo-router'
 import { Colors } from '../constants/Colors'
 import { StatusBar } from 'expo-status-bar'
 import ThemedView from '../components/ThemedView'
+import { UserProvider } from '../contexts/UserContext'
 
 const RootLayout = () => {
     const colorScheme=useColorScheme()
@@ -12,7 +13,8 @@ const RootLayout = () => {
     
   return (
    
-        <>
+        <UserProvider>
+            {/**Because this is the root layout applied to every page in the app.All those pages will be able to access the values provided by UserContext */}
             <StatusBar value="auto"/>
             
             <Stack screenOptions={{
@@ -25,7 +27,7 @@ const RootLayout = () => {
                 <Stack.Screen name='index' options={{title:"Home"}}/>
                 
             </Stack>
-        </>
+        </UserProvider>
       
   )
 }

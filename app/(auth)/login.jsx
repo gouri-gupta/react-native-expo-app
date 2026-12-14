@@ -18,11 +18,15 @@ const Login = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const {user}=useUser()
+  const {user,login}=useUser()
 
-  const handleSubmit = () => {
-    console.log("Current user",user)
-    console.log("Login form submitted", email, password)
+  const handleSubmit =async () => {
+    try {
+      await login(email,password)
+      //console.log("Current user is",user)
+    } catch (error) {
+      
+    }
   }
 
   return (

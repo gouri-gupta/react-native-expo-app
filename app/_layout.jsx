@@ -1,3 +1,4 @@
+import 'react-native-url-polyfill/auto' // must load before any Appwrite code runs
 import { StyleSheet, Text, useColorScheme, View } from 'react-native'
 import React from 'react'
 import { Slot, Stack } from 'expo-router'

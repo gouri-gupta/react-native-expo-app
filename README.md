@@ -41,6 +41,7 @@ assets/img/     # Images and logos
 | 2026-12-05 | Light and dark themes with `useColorScheme` and a shared color palette, reusable themed UI components (`ThemedView`, `ThemedText`, `ThemedCard`, `ThemedLogo`), Stack navigation with About and Contact screens |
 | 2026-12-13 | Route groups `(auth)` and `(dashboard)` with nested layouts, Login and Register screens, bottom Tab navigation with Ionicons (Profile, Books, Create), `ThemedButton`, and safe-area handling with `useSafeAreaInsets` |
 | 2026-12-14 | Controlled form inputs with `ThemedTextInput` and `useState`, dismissing the keyboard on tap, React Context (`UserContext` + `useUser` hook) for auth state, connected the app to an Appwrite backend, set up ESLint |
+| 2026-12-15 | Real user registration and login with Appwrite Auth (`account.create`, `createEmailPasswordSession`, `account.get`), storing the logged-in user in context, async error handling with try/catch |
 
 ## Roadmap
 
@@ -49,5 +50,5 @@ assets/img/     # Images and logos
 - [x] Reusable components and theming (light/dark mode)
 - [x] Forms and user input
 - [ ] Backend / database integration (Appwrite set up)
-- [ ] Authentication
+- [ ] Authentication (register and login working; logout and route protection next)
 - [ ] Build and deploy with EAS

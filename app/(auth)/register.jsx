@@ -2,6 +2,7 @@ import { Keyboard, StyleSheet, Text, TouchableWithoutFeedback } from 'react-nati
 import React, { useState } from 'react'
 import { Link } from 'expo-router'
 import { Colors } from '../../constants/Colors'
+import {useUser} from '../../hooks/useUser'
 
 //themed components
 import ThemedView from '../../components/ThemedView'
@@ -17,8 +18,18 @@ const Register = () => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
 
-  const handleSubmit = () => {
-    console.log("Register form submitted", email, password)
+  
+
+  const {user,register}=useUser()
+
+  const handleSubmit =async () => {
+    
+    try {
+      await register(email,password)
+      //console.log("Current user is",user)
+    } catch (error) {
+      console.log("Register failed:", error.message)
+    }
   }
 
   return (
@@ -48,6 +59,8 @@ const Register = () => {
           <Text style={{ color: '#f2f2f2' }}>Register</Text>
         </ThemedButton>
 
+        
+
         <Spacer height={100} />
 
         <Link href='/login'>
@@ -72,5 +85,11 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 18,
     marginBottom: 30
+  },
+  error: {
+    color: Colors.warning,
+    padding: 10,
+    marginHorizontal: 10,
+    textAlign: 'center'
   },
 })

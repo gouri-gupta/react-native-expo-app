@@ -17,18 +17,17 @@ const Register = () => {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-
-  
+  const [error,setError]=useState(null)
 
   const {user,register}=useUser()
 
   const handleSubmit =async () => {
-    
+    setError(null)
     try {
       await register(email,password)
-      //console.log("Current user is",user)
+      console.log("Current user is",user)
     } catch (error) {
-      console.log("Register failed:", error.message)
+      setError(error.message)
     }
   }
 
@@ -59,7 +58,8 @@ const Register = () => {
           <Text style={{ color: '#f2f2f2' }}>Register</Text>
         </ThemedButton>
 
-        
+        <Spacer/>
+        {error && <Text style={styles.error}>{error}</Text>}
 
         <Spacer height={100} />
 
@@ -89,7 +89,10 @@ const styles = StyleSheet.create({
   error: {
     color: Colors.warning,
     padding: 10,
+    backgroundColor: '#f5c1c8',
+    borderColor: Colors.warning,
+    borderWidth: 1,
+    borderRadius: 6,
     marginHorizontal: 10,
-    textAlign: 'center'
-  },
+  }
 })

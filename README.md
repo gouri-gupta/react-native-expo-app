@@ -42,6 +42,7 @@ assets/img/     # Images and logos
 | 2026-12-13 | Route groups `(auth)` and `(dashboard)` with nested layouts, Login and Register screens, bottom Tab navigation with Ionicons (Profile, Books, Create), `ThemedButton`, and safe-area handling with `useSafeAreaInsets` |
 | 2026-12-14 | Controlled form inputs with `ThemedTextInput` and `useState`, dismissing the keyboard on tap, React Context (`UserContext` + `useUser` hook) for auth state, connected the app to an Appwrite backend, set up ESLint |
 | 2026-12-14 | Real user registration and login with Appwrite Auth (`account.create`, `createEmailPasswordSession`, `account.get`), storing the logged-in user in context, async error handling with try/catch |
+| 2026-12-18 | Showing login/register errors on screen, logout with `account.deleteSession`, restoring the logged-in user on app start with `useEffect` + an `authChecked` flag, Profile screen showing the user's email with optional chaining |
 
 ## Roadmap
 
@@ -50,5 +51,5 @@ assets/img/     # Images and logos
 - [x] Reusable components and theming (light/dark mode)
 - [x] Forms and user input
 - [ ] Backend / database integration (Appwrite set up)
-- [ ] Authentication (register and login working; logout and route protection next)
+- [ ] Authentication (register, login, logout and session restore working; route protection next)
 - [ ] Build and deploy with EAS

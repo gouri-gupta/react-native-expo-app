@@ -17,15 +17,18 @@ const Login = () => {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error,setError]=useState(null)
 
   const {user,login}=useUser()
 
   const handleSubmit =async () => {
+    setError(null) //reset the error
+    // if user enter the credetial there is something wrong with it -> Error -> then user enters correct credentials -> so no error THEREFORE we need to reset the error
     try {
       await login(email,password)
       //console.log("Current user is",user)
     } catch (error) {
-      
+      setError(error.message) //here based on the response you can create your own error messages
     }
   }
 
@@ -55,6 +58,9 @@ const Login = () => {
         <ThemedButton onPress={handleSubmit}>
           <Text style={{ color: '#f2f2f2' }}>Login</Text>
         </ThemedButton>
+
+        <Spacer/>
+        {error && <Text style={styles.error}>{error}</Text>}
 
         <Spacer height={100} />
 
@@ -89,5 +95,14 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.8
+  },
+  error: {
+    color: Colors.warning,
+    padding: 10,
+    backgroundColor: '#f5c1c8',
+    borderColor: Colors.warning,
+    borderWidth: 1,
+    borderRadius: 6,
+    marginHorizontal: 10,
   }
 })
